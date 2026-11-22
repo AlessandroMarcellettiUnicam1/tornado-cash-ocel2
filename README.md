@@ -10,6 +10,8 @@ script, and the generated OCEL 2.0 log.
 - `generate_OCEL2_log.py`: converts the raw log to OCEL 2.0 JSON and validates
   the generated document.
 - `ocel2_tornado_cash_governance.json`: generated OCEL 2.0 log.
+- `test_pm4py_load.py`: loads the generated log with PM4Py and checks its
+  events, objects, timestamps, and relations.
 
 ## Usage
 
@@ -34,3 +36,22 @@ python generate_OCEL2_log.py --input RAW_LOG.json --output OCEL2.json --report R
 
 The command exits with status `0` when every validation check passes and `1`
 otherwise.
+
+## PM4Py compatibility check
+
+Install PM4Py and run the loading test:
+
+```bash
+python -m pip install pm4py
+python test_pm4py_load.py
+```
+
+The test compares events, objects, event-to-object pairs, and object-to-object
+relations loaded by PM4Py with the source JSON. PM4Py stores one row per
+event-object pair, so the test also reports the larger number of qualified E2O
+relations present in the JSON. It exits with status `0` when all checks pass. A
+different log can be tested by passing its path as the first argument:
+
+```bash
+python test_pm4py_load.py OTHER_OCEL2_LOG.json
+```
