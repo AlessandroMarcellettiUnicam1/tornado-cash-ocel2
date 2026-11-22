@@ -18,10 +18,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 
-SOURCE_FILE = (
-    "logs_senza_internalTxs_calls/"
-    "0x5efda50f22d34f262c29268506c5fa42cb56a1ce.json"
-)
+SOURCE_FILE = "0x5efda50f22d34f262c29268506c5fa42cb56a1ce.json"
 OUTPUT_FILE = "ocel2_tornado_cash_governance.json"
 REPORT_FILE = "ocel2_tornado_cash_validation_report.json"
 
@@ -2154,14 +2151,13 @@ def _load_source(path: Path) -> tuple[Any, str]:
 
 def main() -> int:
     script_directory = Path(__file__).resolve().parent
-    repository_directory = script_directory.parent
     parser = argparse.ArgumentParser(
         description=(
             "Converte il dataset ROOT di Tornado Cash in JSON OCEL 2.0 "
             "secondo il mapping Excel aggiornato."
         ))
     parser.add_argument("--input", type=Path,
-                        default=repository_directory / SOURCE_FILE,
+                        default=script_directory / SOURCE_FILE,
                         help="Dataset ROOT JSON (default: copia senza tracce annidate).")
     parser.add_argument("--output", type=Path,
                         default=script_directory / OUTPUT_FILE,
